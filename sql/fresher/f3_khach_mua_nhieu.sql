@@ -4,6 +4,7 @@ select c.full_name, c.email,
 from customers c
 join bookings b on c.id = b.customer_id
 where b.status = 'CONFIRMED'
+group by c.id, c.full_name, c.email
 having sum(b.quantity) >= 6
-order by tong_ve desc, c.email asc
+order by tong_ve desc, c.email asc;
 
